@@ -25,7 +25,7 @@ To comply with the organisation's data governance standards:
 ## Competency Showcase
 This project demonstrated:
 - **Technical skills:** Hypothesis testing (paired, Welch and independent t-tests, ANOVA, chi-square, non-parametric tests), multiple linear regression, logistic regression, decision tree, random forest, neural network (MLP), cross-validation and hyper-parameter tuning, class-imbalance handling (SMOTE, balanced class weights), time-series forecasting (moving average, exponential smoothing, Holt, ARIMA), text analytics (TF-IDF, NMF topic modelling, text classification, LLM-based tagging), leakage-free data design, and scenario forecasting.
-- **Tools:** Python (pandas, scikit-learn), Excel, a large language model (Claude) for comment classification, Word, PowerPoint.
+- **Tools:** Python (pandas, scikit-learn, statsmodels, pmdarima), Excel, a large language model (Claude) for comment classification, Word, PowerPoint.
 - **Business impact:** Retention-risk targeting, workforce planning forecasts, HR action planning with owners and KPIs, ethical AI guardrails, and data storytelling for senior stakeholders.
 
 ### Note
@@ -47,6 +47,8 @@ To keep this README readable, it does not cover every material, step and documen
 ```
 .
 ├── images/      # Redacted charts from the project report
+├── notebooks/
+│   └── Turnover_ARIMA_Forecasting.ipynb   # Time-series data prep, ARIMA selection and 2027 forecast
 └── README.md
 ```
 The dataset, full report and slides are not included for confidentiality reasons.
@@ -85,7 +87,7 @@ Each objective was tied to a technical method and a pass bar that was fixed **be
 | HR action plan | Prioritised actions with owners, KPIs, monitoring triggers and ethical guardrails. | Turns analysis into accountable action before the next survey. |
 
 ## Tools & Methods
-- **Python:** Data integration, statistical testing, regression, classification (scikit-learn), ARIMA forecasting, TF-IDF and NMF text modelling, and a scripted pipeline that re-runs on new HR snapshots
+- **Python (pandas, scikit-learn, statsmodels, pmdarima, matplotlib):** Data integration, statistical testing, regression, classification (scikit-learn), ARIMA forecasting, TF-IDF and NMF text modelling, and a scripted pipeline that re-runs on new HR snapshots
 - **Excel:** Transparent forecasting workings (moving average, exponential smoothing, Holt, trend regression) and error calculations
 - **Large language model (Claude):** Prompt-engineered comment classification into topics and tone, returning a verbatim evidence phrase
 - **MS Word:** Project proposal and full report
@@ -156,6 +158,8 @@ Each objective was tied to a technical method and a pass bar that was fixed **be
   <img width="450" alt="Calibration curve" src="images/calibration_curve.png" />
 
 ### 4. Time-Series Forecasting: How many will leave in 2027? *(my lead area)*
+- File: [Turnover_ARIMA_Forecasting.ipynb](notebooks/Turnover_ARIMA_Forecasting.ipynb) (Python: pandas, statsmodels, pmdarima, matplotlib). Outputs are cleared and the dataset path is a placeholder.
+- **Pipeline:** inclusion and exclusion rules for leavers, monthly series built from month-end active flags (rehires counted once), a breakdown scorecard (Poisson noise, chi-square rate test and dispersion index) to choose the business-line split, an ARIMA order grid with degenerate models flagged, and 5,000 simulated paths for the 2027 annual rate.
 - **Series diagnostics:** No significant trend (slope −0.023 points a month, p = 0.26). The series is stationary (ADF p = 0.012, KPSS p > 0.10) and has no significant autocorrelation, but it shows a recurring **June–August peak**.
 
   <img width="750" alt="ACF and PACF of the monthly turnover rate" src="images/acf_pacf.png" />
