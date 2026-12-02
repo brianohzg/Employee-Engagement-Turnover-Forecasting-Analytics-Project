@@ -16,7 +16,7 @@ This project was developed using company-sponsored data as part of an academic p
 To comply with the organisation's data governance standards:
 - **Anonymisation:** Employee identifiers were masked before analysis. No row-level data leaves the project environment.
 - **Redaction:** Company names, brand names, logos and proprietary metrics were removed or replaced with generalised placeholders.
-- **Comment handling:** Free-text survey comments were coded into topics, and personal names within comments were masked.
+- **Comment handling:** Free-text survey comments were analysed only within the project environment and are not published here. Only aggregated topic statistics are shown.
 - **Aggregated outputs only:** Only aggregated statistics, model metrics and methodology are shown here. No individual risk scores are published.
 - **Ethical model use:** The turnover-risk model was designed only to prompt supportive check-ins. It must never feed ratings, promotion or termination decisions.
 
@@ -47,9 +47,13 @@ To keep this README readable, it does not cover every material, step and documen
 ```
 .
 ├── images/      # Redacted charts from the project report
+├── prompts/
+│   └── llm_prompt_v4_2026_comments.md     # LLM topic and sentiment classification prompt (genericised)
 ├── notebooks/
 │   ├── Turnover_ARIMA_Forecasting.ipynb   # Time-series data prep, ARIMA selection and 2027 forecast
-│   └── classification/                    # 12 notebooks: cohort, model training, evaluation, calibration, business value
+│   ├── classification/                    # 12 notebooks: cohort, model training, evaluation, calibration, business value
+│   └── text_analytics/
+│       └── Text_Analytics_NMF_and_LLM_Tagging.ipynb   # Text cleaning, NMF themes, TF-IDF vs LLM, human audit, topics vs leaving
 └── README.md
 ```
 The dataset, full report and slides are not included for confidentiality reasons.
@@ -91,6 +95,7 @@ Each objective was tied to a technical method and a pass bar that was fixed **be
 - **Python (pandas, scikit-learn, statsmodels, pmdarima, matplotlib):** Data integration, statistical testing, regression, classification (scikit-learn), ARIMA forecasting, TF-IDF and NMF text modelling, and a scripted pipeline that re-runs on new HR snapshots
 - **Excel:** Transparent forecasting workings (moving average, exponential smoothing, Holt, trend regression) and error calculations
 - **Large language model (Claude):** Prompt-engineered comment classification into topics and tone, returning a verbatim evidence phrase
+- **NLTK:** Snowball stemming for the TF-IDF text pipeline
 - **MS Word:** Project proposal and full report
 - **MS PowerPoint:** Stakeholder presentation
 
@@ -207,6 +212,9 @@ Each objective was tied to a technical method and a pass bar that was fixed **be
   <img width="850" alt="ARIMA forecast to December 2027" src="images/arima_forecast_2027.png" />
 
 ### 5. Text Analytics: What are employees actually saying?
+- File: [Text_Analytics_NMF_and_LLM_Tagging.ipynb](notebooks/text_analytics/Text_Analytics_NMF_and_LLM_Tagging.ipynb) (Python: scikit-learn, NLTK, statsmodels, SciPy). Outputs are cleared and the organisation, brands and internal systems are genericised.
+- Prompt: [llm_prompt_v4_2026_comments.md](prompts/llm_prompt_v4_2026_comments.md), covering sentiment with confidence, 20 topic definitions, and a confidence score and verbatim evidence phrase for each topic.
+- **Seven-step workflow:** data preparation, text cleaning (contraction expansion, a custom stopword list that keeps negations, stemming), NMF theme discovery with a stability check, TF-IDF vs LLM classifier selection on a dev and test split with bootstrap intervals, validation (blind human audit with Cohen's kappa, fairness by group, a survey-score sanity check), 2024 vs 2026 topic comparison, and topic links to voluntary exit with adjusted odds ratios and Benjamini–Hochberg correction.
 - **Two-branch pipeline:** NMF on TF-IDF discovers new themes, and supervised tagging enables comparison across years.
 
   <img width="600" alt="Text analytics workflow" src="images/text_analytics_workflow.png" />
