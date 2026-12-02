@@ -48,7 +48,8 @@ To keep this README readable, it does not cover every material, step and documen
 .
 ├── images/      # Redacted charts from the project report
 ├── notebooks/
-│   └── Turnover_ARIMA_Forecasting.ipynb   # Time-series data prep, ARIMA selection and 2027 forecast
+│   ├── Turnover_ARIMA_Forecasting.ipynb   # Time-series data prep, ARIMA selection and 2027 forecast
+│   └── classification/                    # 12 notebooks: cohort, model training, evaluation, calibration, business value
 └── README.md
 ```
 The dataset, full report and slides are not included for confidentiality reasons.
@@ -130,6 +131,24 @@ Each objective was tied to a technical method and a pass bar that was fixed **be
   <img width="700" alt="Regression residual checks" src="images/regression_residual_checks.png" />
 
 ### 3. Classification: Who is at risk?
+
+**Notebooks** ([notebooks/classification](notebooks/classification), Python: scikit-learn, SciPy, pandas, matplotlib; outputs cleared, business-line names genericised):
+
+| Notebook | What It Does |
+| --- | --- |
+| [01_Cohort_and_Feature_Encoding](notebooks/classification/01_Cohort_and_Feature_Encoding.ipynb) | Builds the leakage-free 31 Aug 2025 snapshot cohort and encodes the 19 inputs |
+| [02_Model_Training_and_Tuning](notebooks/classification/02_Model_Training_and_Tuning.ipynb) | Stratified split, 5-fold CV tuning of logistic regression, decision tree, random forest and MLP (SMOTE inside folds) |
+| [03_Confusion_Matrices](notebooks/classification/03_Confusion_Matrices.ipynb) | Test-set confusion matrices, recall and precision at a 0.5 cut-off |
+| [04_Logistic_Odds_Ratios](notebooks/classification/04_Logistic_Odds_Ratios.ipynb) | Explanatory logistic model: adjusted odds ratios with 95% CIs |
+| [05_Random_Forest_Importance](notebooks/classification/05_Random_Forest_Importance.ipynb) | Permutation importance (drop in AUC when each feature is shuffled) |
+| [06_Shortlist_Lift](notebooks/classification/06_Shortlist_Lift.ipynb) | Gains and lift of the risk-ranked short list against a random list |
+| [07_Current_Workforce_Projection](notebooks/classification/07_Current_Workforce_Projection.ipynb) | Refits and scores the current workforce to estimate expected exits by segment |
+| [08_Model_Targets_and_Business_Value](notebooks/classification/08_Model_Targets_and_Business_Value.ipynb) | Checks pass bars (AUC, recall, precision, lift) and estimates exits prevented and manager hours saved |
+| [09_Forward_Temporal_Validation](notebooks/classification/09_Forward_Temporal_Validation.ipynb) | Out-of-time check: trains on Sep 2025 to Feb 2026 outcomes and tests on Mar to Aug 2026 |
+| [10_PR_AUC_and_Average_Precision](notebooks/classification/10_PR_AUC_and_Average_Precision.ipynb) | Precision-recall curves and average precision under class imbalance |
+| [11_Probability_Calibration](notebooks/classification/11_Probability_Calibration.ipynb) | Calibration curve, Brier score, calibration intercept and slope, subgroup checks |
+| [12_Paired_Model_Comparison](notebooks/classification/12_Paired_Model_Comparison.ipynb) | Paired bootstrap comparison of model AUCs on the same employees |
+
 - **Leakage-free snapshot design:** Predictors come from the 2024 survey, 2024 rating and organisation fields at 31 Aug 2025. The outcome is voluntary exit over the next 12 months.
 - **Evaluation protocol:** Stratified 70/30 split (7,205 train / 3,088 test). Hyper-parameters were chosen on 5-fold CV AUC, encoding, scaling and SMOTE were learned inside folds only, and the test set was used once.
 
